@@ -26,8 +26,11 @@ export const GitHubContributions = ({
 
   return (
     <div className={cn('bg-void-black', className)}>
-      <ContributionGraph className="px-2 py-3" data={data} blockSize={11} blockMargin={3} blockRadius={2}>
-        <ContributionGraphCalendar className="no-scrollbar px-2" title="GitHub Contributions">
+      <ContributionGraph className="py-3" data={data} blockSize={11} blockMargin={3} blockRadius={2}>
+        <ContributionGraphCalendar
+          className="no-scrollbar [direction:rtl] [&>svg]:[direction:ltr]"
+          title="GitHub Contributions"
+        >
           {({ activity, dayIndex, weekIndex }) => (
             <Tooltip>
               <TooltipTrigger render={<g />}>
@@ -36,18 +39,18 @@ export const GitHubContributions = ({
               <TooltipContent>
                 <p>
                   {activity.count} contribution
-                  {activity.count > 1 ? 's' : null} on {format(new Date(activity.date), 'dd.MM.yyyy')}
+                  {activity.count !== 1 ? 's' : null} on {format(new Date(activity.date), 'dd.MM.yyyy')}
                 </p>
               </TooltipContent>
             </Tooltip>
           )}
         </ContributionGraphCalendar>
 
-        <ContributionGraphFooter className="px-2">
+        <ContributionGraphFooter>
           <ContributionGraphTotalCount>
-            {({ totalCount, year }) => (
+            {({ totalCount }) => (
               <div className="font-mono text-fs-10 text-dim-label">
-                {totalCount.toLocaleString('en')} contributions in {year}
+                {totalCount.toLocaleString('en')} contributions in the last year
               </div>
             )}
           </ContributionGraphTotalCount>

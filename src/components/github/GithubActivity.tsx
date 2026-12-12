@@ -9,15 +9,18 @@ export function GithubActivity() {
   const contributions = getGithubContributions(GITHUB_USERNAME)
 
   return (
-    <div>
-      <div className="mb-1 font-mono text-fs-9 tracking-[0.18em] text-dim-label uppercase sm:mb-2 sm:text-fs-10 sm:ml-2">
-        [ GITHUB ACTIVITY ]
+    <section id="github" aria-label="GitHub activity" className="activity">
+      <div>
+        <small>[ GitHub activity ]</small>
+        <a href={`https://github.com/${GITHUB_USERNAME}`}>@{GITHUB_USERNAME} ↗</a>
       </div>
-      <ErrorBoundary>
-        <Suspense fallback={<GitHubContributionsFallback />}>
-          <GitHubContributions contributions={contributions} />
-        </Suspense>
-      </ErrorBoundary>
-    </div>
+      <div className="min-w-0">
+        <ErrorBoundary>
+          <Suspense fallback={<GitHubContributionsFallback />}>
+            <GitHubContributions contributions={contributions} />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+    </section>
   )
 }

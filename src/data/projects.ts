@@ -2,6 +2,27 @@ import type { Project } from '../types'
 
 export const PROJECTS: Project[] = [
   {
+    id: 'origo',
+    slug: 'origo',
+    title: 'Origo',
+    subtitle: 'A Go framework for sharing typed commands across APIs and the command line',
+    stack: ['Go', 'HTTP', 'CLI', 'MCP', 'WebSocket', 'gRPC', 'Cron'],
+    year: '2026',
+    status: 'Open source',
+    domain: 'Backend / Developer tools',
+    description:
+      'Define a command in Go once, then call it from an HTTP endpoint, a terminal, or a scheduled job. Origo also supports MCP, WebSocket, gRPC, and direct Go calls.',
+    detail: [
+      { label: 'Repository', value: 'go-origo/origo' },
+      { label: 'License', value: 'MIT' },
+    ],
+    problem: 'Separate API and CLI implementations can drift apart as a command changes.',
+    approach: 'Each interface calls the same typed Go handler.',
+    outcome: 'Applications can expose a command through multiple interfaces without duplicating its logic.',
+    featured: true,
+    image: 'https://opengraph.githubassets.com/1/go-origo/origo',
+  },
+  {
     id: 'cookie-farm',
     slug: 'cookie-farm',
     title: 'CookieFarm',

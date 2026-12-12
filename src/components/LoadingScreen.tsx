@@ -67,7 +67,10 @@ export function LoadingScreen({ onFinish }: { onFinish: () => void }) {
 
   // Once the video is ready, finish the bar after a minimum display time.
   useEffect(() => {
-    if (!isVideoReady) return
+    if (!isVideoReady) {
+      const fallback = setTimeout(() => setProgress(100), 3500)
+      return () => clearTimeout(fallback)
+    }
     const elapsed = Date.now() - startRef.current
     const remaining = Math.max(MIN_DISPLAY_MS - elapsed, 0)
     const timeout = setTimeout(() => setProgress(100), remaining)
