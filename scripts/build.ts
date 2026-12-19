@@ -10,6 +10,8 @@ const result = await Bun.build({
   target: 'bun',
   splitting: true,
   minify: true,
+  // Without this the bundle ships React's development build: bigger and slower.
+  define: { 'process.env.NODE_ENV': '"production"' },
   plugins: [tailwind],
 })
 
