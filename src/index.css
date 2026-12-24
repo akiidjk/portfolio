@@ -608,9 +608,6 @@ footer h2 {
   .ready .art {
     animation: scan 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
-  .ready .art img {
-    animation: drift 10s ease-in-out infinite alternate;
-  }
   .ready .bio p {
     animation: modalSlideUp 0.6s 0.3s backwards;
   }
@@ -645,11 +642,6 @@ footer h2 {
   to {
     clip-path: inset(0);
     filter: brightness(1);
-  }
-}
-@keyframes drift {
-  to {
-    transform: translateY(-2%) scale(1.06);
   }
 }
 @media (prefers-reduced-motion: reduce) {
