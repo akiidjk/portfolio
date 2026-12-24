@@ -21,23 +21,27 @@ function Work() {
       <h2>
         Selected projects<sup>01</sup>
       </h2>
-      {PROJECTS.slice(0, all ? undefined : 4).map((p) => {
-        const repo = p.detail.find((d) => d.label === 'Repository')
-        return (
-          <details key={p.id}>
-            <summary>
-              <strong>{p.title}</strong>
-              <span>{p.subtitle}</span>
-              <small>{p.year}</small>
-            </summary>
-            <div className="info">
+      <div className="grid-2">
+        {PROJECTS.slice(0, all ? undefined : 4).map((p) => {
+          const repo = p.detail.find((d) => d.label === 'Repository')
+          return (
+            <article className="project" key={p.id}>
+              <div>
+                <h3>{p.title}</h3>
+                <small>{p.year}</small>
+              </div>
+              <p className="lead">{p.subtitle}</p>
               <p>{p.description}</p>
-              <small>{p.stack.join(' / ')}</small>
-              {repo && <a href={'https://github.com/' + repo.value}>View on GitHub ↗</a>}
-            </div>
-          </details>
-        )
-      })}
+              <small className="stack">{p.stack.join(' / ')}</small>
+              {repo && (
+                <a className="more" href={'https://github.com/' + repo.value}>
+                  View on GitHub ↗
+                </a>
+              )}
+            </article>
+          )
+        })}
+      </div>
       <button onClick={() => setAll(!all)} aria-expanded={all}>
         {all ? 'Show fewer projects −' : `View all ${PROJECTS.length} projects +`}
       </button>
@@ -63,7 +67,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
   }, [initialPath, loading])
   if (!isKnownRoute(initialPath))
     return (
-      <main>
+      <main className="lost">
         <Cursor />
         <h1>404</h1>
         <a href="/">Return home ↗</a>
@@ -73,16 +77,13 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
     <>
       <Cursor />
       {loading && <LoadingScreen onFinish={() => setLoading(false)} />}
-      <div className={loading ? 'booting' : 'ready'} inert={loading}>
-        <header id="top">
-          <a aria-label="akiidjk home" className="brand" href="#top">
-            <img src="/assets/spidy.jpg" alt="" />
-            akiidjk
-          </a>
+      <div id="top" className={loading ? 'booting' : 'ready'} inert={loading}>
+        <header>
+          <a href="#top">akiidjk</a>
           <nav>
-            <a href="#projects">[Projects]</a>
-            <a href="#experience">[Experience]</a>
-            <a href="#contact">[Contact]</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
           </nav>
         </header>
         <main>
@@ -91,25 +92,45 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
               <img src="/assets/hand.jpg" alt="" />
             </div>
             {motion && !loading && <HeroCanvas />}
-            <div className="intro">
-              <small>Security / Microservices / DevOps</small>
-              <h1>
-                <span>Francesco</span>{' '}
-                <span>
-                  Memoli<em>™</em>
-                </span>
-              </h1>
-              <div className="baseline">
-                <p>
-                  CS student at UNISA, CTF player and co-founder of{' '}
-                  <a href="https://bytethecookies.org">@bytethecookies</a>.<b className="caret" />
-                </p>
-                <a href="#projects">[ Scroll ↓ ]</a>
+            <div className="profile">
+              <div className="avatar">
+                <img src="/assets/spidy.jpg" alt="" />
+              </div>
+              <div>
+                <h1>
+                  <span>Francesco</span>{' '}
+                  <span>
+                    Memoli<em>™</em>
+                  </span>
+                </h1>
+                <small>Security / Microservices / DevOps</small>
               </div>
             </div>
           </div>
-          <Work />
+          <section className="bio" aria-label="About">
+            <p>
+              CS student at UNISA, CTF player and co-founder of <a href="https://bytethecookies.org">@bytethecookies</a>
+              .
+              <b className="caret" />
+            </p>
+            <div className="actions">
+              <a className="cta primary" href="https://cal.com/akiidjk/30min">
+                Book a call ↗
+              </a>
+              <a className="cta" href="/assets/cv.pdf" download>
+                Download CV ↓
+              </a>
+            </div>
+            <div className="links">
+              {socials.map(([name, url]) => (
+                <a key={name} href={url}>
+                  {name} ↗
+                </a>
+              ))}
+            </div>
+          </section>
           <GithubActivity />
+          <Work />
           <section id="experience">
             <h2>
               Experience<sup>02</sup>
@@ -117,7 +138,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
             {ARCHIVE_ENTRIES.map((e) => (
               <div className="entry" key={e.event}>
                 <small>{e.year}</small>
-                <strong>{e.event}</strong>
+                <h3>{e.event}</h3>
                 <span>{e.org}</span>
               </div>
             ))}
@@ -125,24 +146,13 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
         </main>
         <footer id="contact">
           <div className="wrap">
-            <small className="status">Open to freelance work & CTF collaborations</small>
             <h2>
               Let's talk<em>.</em>
             </h2>
+            <small className="status">Open to freelance work & CTF collaborations</small>
             <a className="email" href="mailto:me@akiidjk.dev">
               me@akiidjk.dev ↗
             </a>
-            <div className="links">
-              <a href="/assets/cv.pdf" download>
-                Download CV ↓
-              </a>
-              <a href="https://cal.com/akiidjk/30min">Book a call ↗</a>
-              {socials.map(([name, url]) => (
-                <a key={name} href={url}>
-                  {name} ↗
-                </a>
-              ))}
-            </div>
             <div className="end">
               <small>© 2026 Francesco Memoli</small>
               <a href="#top">Back to top ↑</a>

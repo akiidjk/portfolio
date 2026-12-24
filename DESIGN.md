@@ -170,7 +170,7 @@ Four large-type steps (Display/Headline-lg/Headline/Headline-sm) sit close toget
 
 ## Layout
 
-Sections stack full-width and are separated by a single 1px Hairline border — never a gap or background-color change. Horizontal section padding is 80px desktop / 20px mobile, matching the `lg`/base spacing step. Every section opens with the same `SectionHeader` pattern: a bracketed index (`[ 01 ]`) in Label type, the section title, a Divider Black rule that fills remaining width, and an optional right-aligned meta label — this is the closest thing the system has to a recurring template, and it should not be varied.
+All content sits in one centred 800px column framed by two vertical 1px Hairline rules; horizontal Hairline rules separate sections and run the full viewport width, crossing the frame. Text is left-aligned inside the column. Inner padding is `clamp(16px, 4vw, 28px)`. The hand image is the backdrop of the whole head (nav, avatar, name) and the eye image closes the page. Projects sit in a two-column hairline grid that collapses to one column on mobile.
 
 **Breakpoints:** mobile ≤640px, tablet ≤1024px (`useBreakpoint.ts`). Below 640px, multi-column grids collapse to a single column and horizontal padding drops from 80px/40px to 20px; typography scales down via `clamp()` rather than discrete breakpoint overrides where it's already fluid.
 
