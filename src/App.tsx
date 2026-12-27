@@ -35,7 +35,7 @@ function Work() {
               <small className="stack">{p.stack.join(' / ')}</small>
               {repo && (
                 <a className="more" href={'https://github.com/' + repo.value}>
-                  View on GitHub ↗
+                  View on GitHub
                 </a>
               )}
             </article>
@@ -70,7 +70,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
       <main className="lost">
         <Cursor />
         <h1>404</h1>
-        <a href="/">Return home ↗</a>
+        <a href="/">Return home</a>
       </main>
     )
   return (
@@ -111,20 +111,19 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
             <p>
               CS student at UNISA, CTF player and co-founder of <a href="https://bytethecookies.org">@bytethecookies</a>
               .
-              <b className="caret" />
             </p>
             <div className="actions">
               <a className="cta primary" href="https://cal.com/akiidjk/30min">
-                Book a call ↗
+                Book a call
               </a>
-              <a className="cta" href="/assets/cv.pdf" download>
+              <a className="download" href="/assets/cv.pdf" download>
                 Download CV ↓
               </a>
             </div>
             <div className="links">
               {socials.map(([name, url]) => (
                 <a key={name} href={url}>
-                  {name} ↗
+                  {name}
                 </a>
               ))}
             </div>
@@ -151,7 +150,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
             </h2>
             <small className="status">Open to freelance work & CTF collaborations</small>
             <a className="email" href="mailto:me@akiidjk.dev">
-              me@akiidjk.dev ↗
+              me@akiidjk.dev
             </a>
             <div className="end">
               <small>© 2026 Francesco Memoli</small>

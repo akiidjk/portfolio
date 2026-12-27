@@ -12,7 +12,7 @@ export function GithubActivity() {
     <section id="github" aria-label="GitHub activity" className="activity">
       <div>
         <small>[ GitHub activity ]</small>
-        <a href={`https://github.com/${GITHUB_USERNAME}`}>@{GITHUB_USERNAME} ↗</a>
+        <a href={`https://github.com/${GITHUB_USERNAME}`}>@{GITHUB_USERNAME}</a>
       </div>
       <div className="min-w-0">
         <ErrorBoundary>

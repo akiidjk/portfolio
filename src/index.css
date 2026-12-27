@@ -1,5 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&display=swap');
 @import 'tailwindcss';
 
 /* Used by the GitHub contribution calendar's horizontal scroll strip —
@@ -22,14 +23,14 @@
   --color-divider-black: #1c1c1c;
   --color-hairline: #2a2a2a;
   --color-active-gray: #404040;
-  --color-dim-label: #999797;
-  --color-muted-steel: #7a7a7a;
+  --color-dim-label: #bab7c0;
+  --color-muted-steel: #bcbac3;
   --color-soft-gray: #868686;
-  --color-body-gray: #999999;
+  --color-body-gray: #c8c6ce;
   --color-phosphor-white: #e8e8e3;
-  --color-signal-green: #c7ff2e;
+  --color-signal-green: rgb(var(--accent-rgb));
 
-  --font-sans: 'Inter', sans-serif;
+  --font-sans: 'Public Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   /* Font-size scale — rem, not px, so text stays coherent with the root/
@@ -63,6 +64,8 @@
 /* Non-color overlay values used only inside repeating-linear-gradient()
    scanline textures — not a fit for any Tailwind utility namespace. */
 :root {
+  /* A light tint of the violet shadows in the profile image. */
+  --accent-rgb: 196 187 214;
   --scanline-light: rgba(0, 0, 0, 0.08);
   --scanline-strong: rgba(0, 0, 0, 0.12);
 }
@@ -88,7 +91,7 @@ html::-webkit-scrollbar {
 body {
   background-color: var(--color-void-black);
   color: var(--color-phosphor-white);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   margin: 0;
   padding: 0;
   /* clip, not hidden: hidden makes body a scroll container and kills the sticky nav */
@@ -110,7 +113,7 @@ body {
 }
 
 ::selection {
-  background: rgba(199, 255, 46, 0.2);
+  background: rgb(var(--accent-rgb) / 20%);
   color: var(--color-phosphor-white);
 }
 
@@ -237,7 +240,7 @@ nav a {
   height: 100%;
   padding-inline: 24px;
   border-left: 1px solid var(--color-hairline);
-  color: #aaa;
+  color: var(--color-body-gray);
 }
 nav a:hover,
 nav a:focus-visible {
@@ -334,22 +337,27 @@ footer {
   transform: scaleX(-1);
 }
 h1,
+h2,
+h3 {
+  font-family: 'Barlow Semi Condensed', var(--font-sans);
+}
+h1,
 h2 {
   font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.045em;
   text-transform: uppercase;
 }
 h1 {
   margin-bottom: 14px;
   font-size: clamp(30px, 6.6vw, 54px);
+  letter-spacing: 0.01em;
 }
 h1 span {
   display: inline-block;
 }
 .profile small {
   display: block;
-  color: #bbb;
+  color: var(--color-body-gray);
 }
 
 .bio p {
@@ -361,24 +369,23 @@ h1 span {
 .bio p a {
   color: var(--color-signal-green);
 }
-.caret {
-  display: inline-block;
-  background: var(--color-signal-green);
-  width: 8px;
-  height: 16px;
-  margin-left: 6px;
-  vertical-align: middle;
+.actions {
+  align-items: center;
+}
+.download {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .actions,
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 12px 24px;
 }
 .links {
   gap: 14px 26px;
   margin-top: 28px;
-  color: #bbb;
+  color: var(--color-body-gray);
 }
 .cta,
 button {
@@ -427,6 +434,7 @@ section {
   padding: 26px var(--edge) 24px;
   border-bottom: 1px solid var(--color-hairline);
   font-size: clamp(26px, 5vw, 36px);
+  letter-spacing: 0.035em;
 }
 sup {
   display: inline-block;
@@ -463,10 +471,10 @@ h3 {
   font-size: 22px;
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .project .lead {
-  color: #ccc;
+  color: var(--color-phosphor-white);
 }
 .project .stack {
   text-transform: none;
@@ -518,10 +526,11 @@ footer:before {
 footer h2 {
   margin: 0 0 24px -0.04em;
   font-size: min(15vw, 124px);
+  letter-spacing: -0.01em;
 }
 .status {
   display: block;
-  color: #aaa;
+  color: var(--color-body-gray);
 }
 .status:before {
   content: '● ';
@@ -541,7 +550,7 @@ footer h2 {
   margin-inline: calc(-1 * var(--edge));
   padding: 22px var(--edge);
   border-top: 1px solid var(--color-hairline);
-  color: #aaa;
+  color: var(--color-body-gray);
 }
 .lost {
   display: grid;
@@ -551,6 +560,7 @@ footer h2 {
 }
 .lost h1 {
   font-size: 30vw;
+  letter-spacing: normal;
 }
 
 @media (max-width: 640px) {
@@ -610,9 +620,6 @@ footer h2 {
   }
   .ready .bio p {
     animation: modalSlideUp 0.6s 0.3s backwards;
-  }
-  .caret {
-    animation: blink 1s step-end infinite;
   }
   @supports (animation-timeline: view()) {
     .entry,

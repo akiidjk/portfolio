@@ -133,7 +133,7 @@ export function LoadingScreen({ onFinish }: { onFinish: () => void }) {
         </div>
         <div className="h-0.5 w-full bg-hairline">
           <div
-            className="h-full w-full origin-left bg-signal-green shadow-[0_0_6px_var(--color-signal-green)] transition-transform duration-150 ease-linear"
+            className="h-full w-full origin-left bg-signal-green transition-transform duration-150 ease-linear"
             style={{ transform: `scaleX(${progress / 100})` }}
           />
         </div>

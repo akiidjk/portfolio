@@ -41,6 +41,8 @@ export function HeroCanvas() {
     const canvas = ref.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')!
+    const accent = getComputedStyle(canvas).getPropertyValue('--accent-rgb').trim()
+    const [r, g, b] = accent.split(/\s+/).map(Number) as [number, number, number]
     let w = 0,
       h = 0
 
@@ -137,19 +139,19 @@ export function HeroCanvas() {
         }
       }
 
-      // Particles — blend toward accent green near the cursor
+      // Particles — blend toward the accent near the cursor
       for (const p of particles) {
-        const g = p.glow
-        const red = 232 - (232 - 199) * g
-        const green = 232 + (255 - 232) * g
-        const blue = 227 - (227 - 46) * g
-        const alpha = 0.35 + g * 0.65
+        const glow = p.glow
+        const red = 232 + (r - 232) * glow
+        const green = 232 + (g - 232) * glow
+        const blue = 227 + (b - 227) * glow
+        const alpha = 0.35 + glow * 0.65
         ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r + g * 1.5, 0, Math.PI * 2)
+        ctx.arc(p.x, p.y, p.r + glow * 1.5, 0, Math.PI * 2)
         ctx.fillStyle = `rgba(${red},${green},${blue},${alpha})`
-        if (g > 0.4) {
-          ctx.shadowColor = 'rgba(199,255,46,0.8)'
-          ctx.shadowBlur = 6 * g
+        if (glow > 0.4) {
+          ctx.shadowColor = `rgb(${accent} / 0.8)`
+          ctx.shadowBlur = 6 * glow
         } else {
           ctx.shadowBlur = 0
         }
@@ -168,7 +170,7 @@ export function HeroCanvas() {
         const t = ring.age / RING_LIFETIME
         ctx.beginPath()
         ctx.arc(ring.x, ring.y, t * 26, 0, Math.PI * 2)
-        ctx.strokeStyle = `rgba(199,255,46,${(1 - t) * 0.6})`
+        ctx.strokeStyle = `rgb(${accent} / ${(1 - t) * 0.6})`
         ctx.lineWidth = 1
         ctx.stroke()
       }
