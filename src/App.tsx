@@ -153,7 +153,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
               me@akiidjk.dev
             </a>
             <div className="end">
-              <small>© 2026 Francesco Memoli</small>
+              <small>© {new Date().getFullYear()} Francesco Memoli</small>
               <a href="#top">Back to top ↑</a>
             </div>
           </div>
